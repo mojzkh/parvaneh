@@ -49,9 +49,9 @@ final class AudioPlayerController: ObservableObject {
         ) { [weak self] _ in
             Task { @MainActor in self?.next() }
         }
-        updateNowPlaying()
         player?.play()
         isPlaying = true
+        updateNowPlaying()
     }
 
     func togglePlayback() {
