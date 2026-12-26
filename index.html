@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081713"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NOVA">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css">
+<title>NOVA PLAYER</title></head><body>
+<div class="app">
+<header><button id="menu">☰</button><div class="brand"><b>N</b><span>NOVA<small>PLAYER</small></span></div><button id="add">＋</button></header>
+<main>
+<section id="home" class="page active"><div class="heading"><div><small>YOUR LOCAL MUSIC</small><h1>کتابخانه موسیقی</h1></div><label>● آفلاین</label></div>
+<div class="stats"><div><b id="count">۰</b><small>آهنگ</small></div><div><b id="size">۰ MB</b><small>فضای اشغال‌شده</small></div></div>
+<div class="section"><h2>اخیراً اضافه‌شده</h2><button class="link" data-page="library">همه آهنگ‌ها</button></div><div id="recent" class="list"></div>
+<div class="section"><h2>در حال پخش</h2></div><div class="mini" id="mini"><span>♫</span><div><b id="miniTitle">آهنگی انتخاب نشده</b><small id="miniArtist">NOVA PLAYER</small></div><button id="miniPlay">▶</button></div></section>
+<section id="library" class="page"><small class="eyebrow">YOUR COLLECTION</small><h1>همه آهنگ‌ها</h1><input id="search" placeholder="جست‌وجوی آهنگ یا هنرمند"><div id="allTracks" class="list"></div></section>
+<section id="playlists" class="page"><small class="eyebrow">YOUR MIXES</small><h1>پلی‌لیست‌ها</h1><button class="wide" id="newPlaylist">＋ ساخت پلی‌لیست</button><div id="playlistList"></div></section>
+<section id="now" class="page"><div class="nowhead"><button data-page="home">⌄</button>در حال پخش<button id="more">•••</button></div><div class="cover" id="cover">♫</div><div class="nowmeta"><div><h2 id="title">آهنگی انتخاب نشده</h2><small id="artist">یک آهنگ انتخاب کن</small></div><button id="fav">♡</button></div><input id="seek" type="range" min="0" max="1000" value="0"><div class="times"><span id="elapsed">۰:۰۰</span><span id="duration">۰:۰۰</span></div><div class="controls"><button id="shuffle">⤨</button><button id="prev">|◀</button><button id="play" class="big">▶</button><button id="next">▶|</button><button id="repeat">↻</button></div><div class="volume"><span>صدا</span><input id="volume" type="range" min="0" max="1" step=".01" value=".85"></div></section>
+<section id="settings" class="page"><small class="eyebrow">PREFERENCES</small><h1>تنظیمات</h1><article><b>ذخیره‌سازی محلی</b><p>موسیقی‌ها فقط روی همین دستگاه ذخیره می‌شوند.</p><hr><b>ماندگاری حافظه</b><p id="persist">بررسی نشده</p><button id="persistBtn">درخواست ماندگاری</button><hr><b>پشتیبان کتابخانه</b><p>خروجی اطلاعات آهنگ‌ها و پلی‌لیست‌ها (بدون فایل صوتی).</p><button id="backup">خروجی JSON</button><hr><b>فضای ذخیره‌سازی</b><p id="storage">در حال بررسی...</p></article><p class="warning">فایل‌های اصلی را در Files نگه دار. iOS تضمین مطلقی برای نگهداری دائمی داده‌های وب‌اپ نمی‌دهد.</p></section>
+</main><nav><button data-page="home" class="selected">⌂<small>خانه</small></button><button data-page="library">♫<small>آهنگ‌ها</small></button><button data-page="playlists">▤<small>پلی‌لیست</small></button><button data-page="settings">⚙<small>تنظیمات</small></button></nav></div>
+<div id="drawer" class="drawer"><button data-page="home">خانه</button><button data-page="library">آهنگ‌ها</button><button data-page="playlists">پلی‌لیست‌ها</button><button data-page="settings">تنظیمات</button></div>
+<div id="modal" class="modal"><div class="modalbox"><button id="close">×</button><div id="modalContent"></div></div></div>
+<input id="picker" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden><audio id="audio" preload="metadata"></audio><div id="toast"></div>
+<script type="module" src="./app.js"></script></body></html>
