@@ -1,12 +1,12 @@
 import Foundation
-import UniformTypeIdentifiers
+import Combine
 
 @MainActor
 final class AudioLibraryStore: ObservableObject {
     @Published private(set) var tracks: [AudioTrack] = []
     @Published private(set) var isScanning = false
     @Published var errorMessage: String?
-    @Published let folderAccess = FolderAccessManager()
+    let folderAccess = FolderAccessManager()
 
     private let supportedExtensions: Set<String> = ["mp3", "m4a", "aac", "wav", "aiff", "aif", "caf", "flac", "alac"]
 
