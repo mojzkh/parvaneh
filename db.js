@@ -1,0 +1,6 @@
+const NAME="nova-player-db",VERSION=1;let opening;
+export function db(){if(opening)return opening;opening=new Promise((resolve,reject)=>{const r=indexedDB.open(NAME,VERSION);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("tracks"))d.createObjectStore("tracks",{keyPath:"id"});if(!d.objectStoreNames.contains("playlists"))d.createObjectStore("playlists",{keyPath:"id"});if(!d.objectStoreNames.contains("settings"))d.createObjectStore("settings",{keyPath:"key"});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});return opening;}
+export async function all(s){const d=await db();return new Promise((ok,no)=>{const r=d.transaction(s).objectStore(s).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error);});}
+export async function put(s,v){const d=await db();return new Promise((ok,no)=>{const t=d.transaction(s,"readwrite");t.objectStore(s).put(v);t.oncomplete=()=>ok(v);t.onerror=()=>no(t.error);});}
+export async function del(s,k){const d=await db();return new Promise((ok,no)=>{const t=d.transaction(s,"readwrite");t.objectStore(s).delete(k);t.oncomplete=ok;t.onerror=()=>no(t.error);});}
+export async function setting(k,v){if(arguments.length>1)return put("settings",{key:k,value:v});const rows=await all("settings");return rows.find(x=>x.key===k)?.value;}
