@@ -23,6 +23,8 @@ struct ContentView: View {
                         Image(systemName: "folder.fill")
                         Text(folder).font(.subheadline).lineLimit(1)
                         Spacer()
+                        Text("\(library.tracks.count) آهنگ")
+                            .font(.caption).foregroundStyle(.secondary)
                         Button("اسکن مجدد") { library.scanFolder() }
                     }
                     .padding()
@@ -41,7 +43,7 @@ struct ContentView: View {
 
                 List(filteredTracks) { track in
                     Button {
-                        player.play(track)
+                        player.play(track, from: library.tracks)
                     } label: {
                         HStack(spacing: 12) {
                             Image(systemName: "music.note")
@@ -62,16 +64,22 @@ struct ContentView: View {
                 .listStyle(.plain)
 
                 if let track = player.currentTrack {
-                    HStack {
+                    HStack(spacing: 18) {
+                        Button { player.previous() } label: {
+                            Image(systemName: "backward.end.fill").font(.title3)
+                        }
+                        Button { player.togglePlayback() } label: {
+                            Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                                .font(.title2).frame(width: 34)
+                        }
+                        Button { player.next() } label: {
+                            Image(systemName: "forward.end.fill").font(.title3)
+                        }
                         VStack(alignment: .leading) {
                             Text(track.displayTitle).font(.subheadline).lineLimit(1)
                             Text(track.relativePath).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                         }
-                        Spacer()
-                        Button { player.togglePlayback() } label: {
-                            Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                                .font(.title2)
-                        }
+                        Spacer(minLength: 0)
                     }
                     .padding()
                     .background(.ultraThinMaterial)
