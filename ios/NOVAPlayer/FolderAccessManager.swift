@@ -28,8 +28,14 @@ final class FolderAccessManager: ObservableObject {
         }
         do {
             try saveBookmark(for: url)
+            let previousURL = folderURL
             folderURL = url
             folderName = url.lastPathComponent
+            if previousURL?.standardizedFileURL != url.standardizedFileURL {
+                previousURL?.stopAccessingSecurityScopedResource()
+            } else {
+                url.stopAccessingSecurityScopedResource()
+            }
         } catch {
             url.stopAccessingSecurityScopedResource()
             throw error
