@@ -1,0 +1,23 @@
+name: Build NOVA Player iOS
+on:
+  push:
+    branches:
+      - native/ios-foundation
+  pull_request:
+    branches:
+      - main
+      - native/ios-foundation
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build for iOS Simulator
+        working-directory: ios
+        run: xcodebuild -project NOVAPlayer.xcodeproj -scheme NOVAPlayer -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
