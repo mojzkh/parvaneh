@@ -1,6 +1,5 @@
 import Foundation
-import UniformTypeIdentifiers
-import UIKit
+import Combine
 
 @MainActor
 final class FolderAccessManager: ObservableObject {
