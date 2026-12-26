@@ -6,13 +6,17 @@ struct ContentView: View {
     @EnvironmentObject private var player: AudioPlayerController
     @State private var showingFolderPicker = false
     @State private var searchText = ""
+    @State private var showFavoritesOnly = false
 
     private var filteredTracks: [AudioTrack] {
-        guard !searchText.isEmpty else { return library.tracks }
-        return library.tracks.filter {
-            $0.displayTitle.localizedCaseInsensitiveContains(searchText) ||
-            $0.relativePath.localizedCaseInsensitiveContains(searchText)
+        var result = showFavoritesOnly ? library.tracks.filter { library.isFavorite($0) } : library.tracks
+        if !searchText.isEmpty {
+            result = result.filter {
+                $0.displayTitle.localizedCaseInsensitiveContains(searchText) ||
+                $0.relativePath.localizedCaseInsensitiveContains(searchText)
+            }
         }
+        return result
     }
 
     var body: some View {
@@ -42,23 +46,38 @@ struct ContentView: View {
                 }
 
                 List(filteredTracks) { track in
-                    Button {
-                        player.play(track, from: library.tracks)
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "music.note")
-                                .font(.title2)
-                                .foregroundStyle(.green)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(track.displayTitle).foregroundStyle(.primary)
-                                Text(track.relativePath).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                            }
-                            Spacer()
-                            if player.currentTrack?.id == track.id {
-                                Image(systemName: player.isPlaying ? "waveform" : "pause.fill")
+                    HStack(spacing: 10) {
+                        Button {
+                            player.play(track, from: filteredTracks)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "music.note")
+                                    .font(.title2)
                                     .foregroundStyle(.green)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(track.displayTitle).foregroundStyle(.primary)
+                                    Text(track.relativePath).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                }
+                                Spacer(minLength: 0)
+                                if player.currentTrack?.id == track.id {
+                                    Image(systemName: player.isPlaying ? "waveform" : "pause.fill")
+                                        .foregroundStyle(.green)
+                                }
                             }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            library.toggleFavorite(track)
+                        } label: {
+                            Image(systemName: library.isFavorite(track) ? "heart.fill" : "heart")
+                                .foregroundStyle(library.isFavorite(track) ? .red : .secondary)
+                                .frame(width: 34, height: 40)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(library.isFavorite(track) ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها")
                     }
                 }
                 .listStyle(.plain)
@@ -88,6 +107,14 @@ struct ContentView: View {
             .navigationTitle("NOVA PLAYER")
             .searchable(text: $searchText, prompt: "جست‌وجوی آهنگ یا مسیر")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showFavoritesOnly.toggle()
+                    } label: {
+                        Image(systemName: showFavoritesOnly ? "heart.fill" : "heart")
+                    }
+                    .accessibilityLabel(showFavoritesOnly ? "نمایش همه آهنگ‌ها" : "نمایش علاقه‌مندی‌ها")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showingFolderPicker = true } label: { Image(systemName: "folder.badge.plus") }
                 }
